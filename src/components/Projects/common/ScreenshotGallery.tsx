@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+} from "react";
 import Image from "next/image";
 import type { Screenshot } from "@/data/case-studies";
 
@@ -11,44 +18,74 @@ type Props = {
 const ScreenshotGallery = ({ screenshots }: Props) => {
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
   const titleId = useId();
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const backdropPressedRef = useRef(false);
+  const isOpen = selectedImage !== null;
 
   useEffect(() => {
-    if (selectedImage === null) return;
+    if (!isOpen) return;
 
+    const dialog = dialogRef.current;
+    const trigger = triggerRef.current;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    closeButtonRef.current?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelectedImage(null);
-      if (event.key === "ArrowLeft") {
-        setSelectedImage(current =>
-          current === null
-            ? null
-            : current > 0
-              ? current - 1
-              : screenshots.length - 1,
-        );
-      }
-      if (event.key === "ArrowRight") {
-        setSelectedImage(current =>
-          current === null
-            ? null
-            : current < screenshots.length - 1
-              ? current + 1
-              : 0,
-        );
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
+    if (dialog && !dialog.open) dialog.showModal();
 
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
+      trigger?.focus();
     };
-  }, [screenshots.length, selectedImage]);
+  }, [isOpen]);
+
+  const isBackdrop = (event: MouseEvent<HTMLDialogElement>) => {
+    const target = event.target as HTMLElement;
+    return (
+      target === event.currentTarget ||
+      target.hasAttribute("data-dialog-backdrop")
+    );
+  };
+
+  // Native modal dialogs hand Tab over to the browser UI at the ends.
+  // Wrap focus so it keeps cycling inside the dialog.
+  const trapTab = (event: KeyboardEvent<HTMLDialogElement>) => {
+    const focusable = event.currentTarget.querySelectorAll<HTMLElement>(
+      "button:not([disabled])",
+    );
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (!first || !last) return;
+
+    const active = document.activeElement;
+    if (
+      event.shiftKey &&
+      (active === first || active === event.currentTarget)
+    ) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
+  const showPrevious = () =>
+    setSelectedImage(current =>
+      current === null
+        ? null
+        : current > 0
+          ? current - 1
+          : screenshots.length - 1,
+    );
+
+  const showNext = () =>
+    setSelectedImage(current =>
+      current === null
+        ? null
+        : current < screenshots.length - 1
+          ? current + 1
+          : 0,
+    );
 
   return (
     <>
@@ -57,7 +94,10 @@ const ScreenshotGallery = ({ screenshots }: Props) => {
           <button
             key={screenshot.url}
             type="button"
-            onClick={() => setSelectedImage(index)}
+            onClick={event => {
+              triggerRef.current = event.currentTarget;
+              setSelectedImage(index);
+            }}
             className="group overflow-hidden rounded-2xl border border-slate-200 bg-white text-left transition hover:-translate-y-0.5 hover:border-cyan-600 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-cyan-600 focus-visible:ring-offset-2 focus-visible:outline-none dark:border-slate-700 dark:bg-slate-900"
             aria-label={`${screenshot.caption} 크게 보기`}
           >
@@ -78,74 +118,80 @@ const ScreenshotGallery = ({ screenshots }: Props) => {
       </div>
 
       {selectedImage !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
+        <dialog
+          ref={dialogRef}
           aria-labelledby={titleId}
-          className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto bg-slate-950/95 p-4 sm:p-6"
+          className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-y-auto border-0 bg-slate-950/95 p-4 sm:p-6"
+          onClose={() => setSelectedImage(null)}
           onMouseDown={event => {
-            if (event.currentTarget === event.target) setSelectedImage(null);
+            backdropPressedRef.current = isBackdrop(event);
+          }}
+          onMouseUp={event => {
+            if (!isBackdrop(event)) backdropPressedRef.current = false;
+          }}
+          onClick={event => {
+            if (backdropPressedRef.current && isBackdrop(event)) {
+              setSelectedImage(null);
+            }
+            backdropPressedRef.current = false;
+          }}
+          onKeyDown={event => {
+            if (event.key === "ArrowLeft") showPrevious();
+            if (event.key === "ArrowRight") showNext();
+            if (event.key === "Tab") trapTab(event);
           }}
         >
-          <div className="my-auto w-full max-w-6xl py-2">
-            <div className="mb-4 flex items-center justify-between gap-4 text-white">
-              <h2 id={titleId} className="font-semibold">
-                {screenshots[selectedImage].caption}
-              </h2>
-              <button
-                ref={closeButtonRef}
-                type="button"
-                onClick={() => setSelectedImage(null)}
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 text-2xl hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:outline-none"
-                aria-label="이미지 크게 보기 닫기"
-              >
-                ×
-              </button>
-            </div>
+          <div
+            data-dialog-backdrop
+            className="flex min-h-full items-center justify-center"
+          >
+            <div className="w-full max-w-6xl py-2">
+              <div className="mb-4 flex items-center justify-between gap-4 text-white">
+                <h2 id={titleId} className="font-semibold">
+                  {screenshots[selectedImage].caption}
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setSelectedImage(null)}
+                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 text-2xl hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:outline-none"
+                  aria-label="이미지 크게 보기 닫기"
+                >
+                  ×
+                </button>
+              </div>
 
-            <div className="relative h-[65vh] max-h-[720px] min-h-64 overflow-hidden rounded-xl bg-black">
-              <Image
-                src={screenshots[selectedImage].url}
-                alt={screenshots[selectedImage].caption}
-                fill
-                sizes="100vw"
-                className="object-contain"
-              />
-            </div>
+              <div className="relative h-[65vh] max-h-[720px] min-h-64 overflow-hidden rounded-xl bg-black">
+                <Image
+                  src={screenshots[selectedImage].url}
+                  alt={screenshots[selectedImage].caption}
+                  fill
+                  sizes="100vw"
+                  className="object-contain"
+                />
+              </div>
 
-            <div className="mt-4 flex items-center justify-between gap-4">
-              <button
-                type="button"
-                onClick={() =>
-                  setSelectedImage(current =>
-                    current !== null && current > 0
-                      ? current - 1
-                      : screenshots.length - 1,
-                  )
-                }
-                className="rounded-full border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:outline-none"
-              >
-                ← 이전
-              </button>
-              <span className="text-sm text-slate-300">
-                {selectedImage + 1} / {screenshots.length}
-              </span>
-              <button
-                type="button"
-                onClick={() =>
-                  setSelectedImage(current =>
-                    current !== null && current < screenshots.length - 1
-                      ? current + 1
-                      : 0,
-                  )
-                }
-                className="rounded-full border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:outline-none"
-              >
-                다음 →
-              </button>
+              <div className="mt-4 flex items-center justify-between gap-4">
+                <button
+                  type="button"
+                  onClick={showPrevious}
+                  className="rounded-full border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:outline-none"
+                >
+                  ← 이전
+                </button>
+                <span className="text-sm text-slate-300">
+                  {selectedImage + 1} / {screenshots.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={showNext}
+                  className="rounded-full border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:outline-none"
+                >
+                  다음 →
+                </button>
+              </div>
             </div>
           </div>
-        </div>
+        </dialog>
       )}
     </>
   );

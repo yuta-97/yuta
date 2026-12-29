@@ -36,20 +36,22 @@ const ProjectCard = ({ projectData, priority = false }: Props) => {
         href={`/project/${slug}`}
         className="block h-full rounded-3xl focus-visible:ring-2 focus-visible:ring-cyan-600 focus-visible:ring-offset-4 focus-visible:outline-none"
       >
-        <div className="relative flex aspect-[16/8] items-center justify-center overflow-hidden bg-[linear-gradient(135deg,#0f172a_0%,#155e75_60%,#0e7490_100%)]">
+        <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-[linear-gradient(135deg,#0f172a_0%,#155e75_60%,#0e7490_100%)] sm:aspect-[16/8]">
           {image ? (
-            <Image
-              src={image}
-              alt=""
-              fill
-              priority={priority}
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className={`transition duration-500 group-hover:scale-[1.03] ${
-                imageFit === "contain"
-                  ? "object-contain p-10"
-                  : "object-cover opacity-90"
-              }`}
-            />
+            <div className="absolute inset-x-5 top-14 bottom-5 rounded-2xl bg-white p-4">
+              <div className="relative h-full w-full">
+                <Image
+                  src={image}
+                  alt=""
+                  fill
+                  priority={priority}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className={
+                    imageFit === "contain" ? "object-contain" : "object-cover"
+                  }
+                />
+              </div>
+            </div>
           ) : (
             <>
               <div
