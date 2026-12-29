@@ -38,3 +38,6 @@ pnpm dev
 ```
 
 로컬 주소는 [http://localhost:3000](http://localhost:3000)입니다.
+
+검사는 `pnpm lint`, `pnpm typecheck`, `pnpm format:check`로 실행하고, Playwright smoke test는 `pnpm exec playwright install chromium`으로 브라우저를 한 번 설치한 뒤 `pnpm test:e2e`로 실행합니다. production build를 만들어 띄우므로 별도 서버가 필요 없습니다.
+Node와 pnpm 버전은 `package.json`의 `engines`, `packageManager`를 따르며 CI도 같은 값을 읽습니다.
