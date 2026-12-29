@@ -10,8 +10,8 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans:
-    var(--font-geist-sans), Pretendard, "Apple SD Gothic Neo", "Noto Sans KR",
-    Arial, sans-serif;
+    var(--font-geist-sans), "Pretendard Variable", Pretendard,
+    "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif;
   --font-mono:
     var(--font-geist-mono), "SFMono-Regular", Consolas, "Liberation Mono",
     monospace;
@@ -35,9 +35,11 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family:
-    var(--font-geist-sans), Pretendard, "Apple SD Gothic Neo", "Noto Sans KR",
-    Arial, sans-serif;
+    var(--font-geist-sans), "Pretendard Variable", Pretendard,
+    "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif;
   text-rendering: optimizeLegibility;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 ::selection {
