@@ -34,8 +34,8 @@ src/
 ## Development
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 로컬 주소는 [http://localhost:3000](http://localhost:3000)입니다.
