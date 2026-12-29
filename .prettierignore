@@ -1,0 +1,3 @@
+# 도구가 직접 생성·수정하는 파일
+pnpm-lock.yaml
+tsconfig.json
