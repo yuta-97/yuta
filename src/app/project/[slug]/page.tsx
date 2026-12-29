@@ -37,7 +37,13 @@ export const generateMetadata = async ({
       description: project.summary,
       type: "article",
       url: `/project/${project.slug}`,
-      images: project.image ? [{ url: project.image }] : undefined,
+      siteName: "허강주 포트폴리오",
+      locale: "ko_KR",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description: project.summary,
     },
   };
 };

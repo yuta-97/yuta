@@ -3,6 +3,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { LINKS, PROFILE } from "@/data/profile";
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -47,20 +48,11 @@ export const metadata: Metadata = {
     siteName: "허강주 포트폴리오",
     type: "website",
     locale: "ko_KR",
-    images: [
-      {
-        url: "/porf.jpeg",
-        width: 1200,
-        height: 1200,
-        alt: "프론트엔드 개발자 허강주",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "허강주 | Frontend Engineer",
     description: "제품의 화면뿐 아니라 이를 만드는 구조와 흐름까지 개선합니다.",
-    images: ["/porf.jpeg"],
   },
 };
 
