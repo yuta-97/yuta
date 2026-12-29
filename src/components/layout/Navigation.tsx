@@ -1,12 +1,28 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { NAV_ITEMS } from "@/data/navigation";
 import { LINKS, PROFILE } from "@/data/profile";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      // Let an open modal dialog (e.g. the screenshot viewer) handle Esc alone.
+      if (document.querySelector("dialog:modal")) return;
+      setIsOpen(false);
+      menuButtonRef.current?.focus();
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
 
   return (
     <nav
@@ -49,6 +65,7 @@ const Navigation = () => {
         </div>
 
         <button
+          ref={menuButtonRef}
           type="button"
           aria-expanded={isOpen}
           aria-controls="mobile-navigation"
