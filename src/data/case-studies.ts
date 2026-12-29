@@ -116,7 +116,7 @@ const CASE_STUDIES: CaseStudy[] = [
       "사람이 반복 번역하는 대신 QA가 검수와 제품 품질에 집중하도록 바꿨습니다.",
     metrics: [
       { value: "15,000", label: "번역 대상 테스트 케이스" },
-      { value: "30,000+", label: "그중 번역이 필요했던 항목" },
+      { value: "30,000+", label: "번역이 필요했던 필드 항목" },
       { value: "28h", label: "전체 자동 번역 시간" },
     ],
     context:
