@@ -13,7 +13,7 @@ const Contacts = () => {
     <Section
       id="contact"
       eyebrow="Contact"
-      title="제품의 다음 문제를 함께 풀 동료를 찾고 있습니다"
+      title="제품의 다음 문제를 함께 풀 팀을 찾고 있습니다"
       subtitle="사용자 경험과 개발 경험을 함께 개선하는 팀, 기술 선택의 이유를 솔직하게 나누는 팀에 관심이 있습니다."
       background="dark"
       className="border-b-0"

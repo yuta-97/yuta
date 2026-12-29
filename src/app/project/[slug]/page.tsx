@@ -9,6 +9,12 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
+const METRIC_COLUMNS: Record<number, string> = {
+  1: "sm:grid-cols-1",
+  2: "sm:grid-cols-2",
+  3: "sm:grid-cols-3",
+};
+
 export const generateStaticParams = () =>
   CASE_STUDIES.map(project => ({ slug: project.slug }));
 
@@ -54,7 +60,7 @@ const CaseStudyPage = async ({ params }: Props) => {
         <span aria-hidden className="mr-2">
           ←
         </span>
-        전체 사례로 돌아가기
+        사례 목록으로 돌아가기
       </Link>
 
       <header className="mt-12 border-b border-slate-300 pb-12 dark:border-slate-700">
@@ -68,23 +74,31 @@ const CaseStudyPage = async ({ params }: Props) => {
           {project.summary}
         </p>
 
-        <dl className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-3 dark:border-slate-700 dark:bg-slate-700">
-          {project.metrics.map(metric => (
-            <div
-              key={metric.label}
-              className="bg-white px-5 py-6 dark:bg-slate-900"
-            >
-              <dt className="text-sm text-slate-500 dark:text-slate-400">
-                {metric.label}
-              </dt>
-              <dd className="mt-2 text-2xl font-semibold text-slate-950 dark:text-white">
-                {metric.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        {project.metrics.length > 0 && (
+          <dl
+            className={`mt-10 grid gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 dark:border-slate-700 dark:bg-slate-700 ${METRIC_COLUMNS[project.metrics.length] ?? METRIC_COLUMNS[3]}`}
+          >
+            {project.metrics.map(metric => (
+              <div
+                key={metric.label}
+                className="bg-white px-5 py-6 dark:bg-slate-900"
+              >
+                <dt className="text-sm text-slate-500 dark:text-slate-400">
+                  {metric.label}
+                </dt>
+                <dd className="mt-2 text-2xl font-semibold text-slate-950 dark:text-white">
+                  {metric.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
 
-        <dl className="mt-8 grid gap-5 text-sm sm:grid-cols-2 lg:grid-cols-4">
+        <dl
+          className={`mt-8 grid gap-5 text-sm sm:grid-cols-2 ${
+            project.contribution ? "lg:grid-cols-5" : "lg:grid-cols-4"
+          }`}
+        >
           <div>
             <dt className="text-slate-500 dark:text-slate-400">기간</dt>
             <dd className="mt-1 font-semibold text-slate-900 dark:text-white">
@@ -103,6 +117,14 @@ const CaseStudyPage = async ({ params }: Props) => {
               {project.role}
             </dd>
           </div>
+          {project.contribution && (
+            <div>
+              <dt className="text-slate-500 dark:text-slate-400">기여</dt>
+              <dd className="mt-1 font-semibold text-slate-900 dark:text-white">
+                {project.contribution}
+              </dd>
+            </div>
+          )}
           <div>
             <dt className="text-slate-500 dark:text-slate-400">기술</dt>
             <dd className="mt-1 font-semibold text-slate-900 dark:text-white">

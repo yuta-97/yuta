@@ -22,7 +22,6 @@ src/
 │   ├── Experience/
 │   ├── Hero/
 │   ├── Projects/
-│   ├── Values/
 │   └── Contacts/
 └── data/
     ├── case-studies.ts
