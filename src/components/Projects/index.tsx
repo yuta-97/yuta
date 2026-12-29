@@ -6,8 +6,8 @@ import { PROJECTS } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
 
 const FILTERS = [
-  "전체",
   "대표 사례",
+  "전체",
   "제품 개발",
   "아키텍처",
   "품질 시스템",
@@ -16,7 +16,7 @@ const FILTERS = [
 
 const Projects = () => {
   const [selectedFilter, setSelectedFilter] =
-    useState<(typeof FILTERS)[number]>("전체");
+    useState<(typeof FILTERS)[number]>("대표 사례");
 
   const filteredProjects = useMemo(
     () =>

@@ -64,6 +64,7 @@ const EXPERIENCES = [
     highlights: [
       "기획부터 QA까지 여러 직군과 제품 단위로 협업",
       "업무 특성을 근거로 Next.js 대신 React를 선택",
+      "Playwright로 핵심 흐름 40개를 자동화해 회귀 테스트 2시간 → 20분 단축",
       "로컬 LLM을 활용해 3만 건 이상의 테스트 항목 번역 자동화",
     ],
   },
@@ -77,7 +78,7 @@ const EXPERIENCES = [
     highlights: [
       "Clever Dent·Manager의 환자, 예약, 차트, 파일, 급여 기능 개발",
       "OIDC 기반 통합 로그인 서비스 리서치·설계·구현",
-      "Storybook, SonarQube, Zustand, Playwright 도입 주도",
+      "Storybook, SonarQube, Zustand 도입 주도",
     ],
   },
 ] as const;

@@ -59,11 +59,7 @@ const CASE_STUDIES: CaseStudy[] = [
     stack: ["React", "TypeScript", "Feature-Sliced Design"],
     impact:
       "새 기능을 더 예측 가능하게 추가할 수 있는 제품 구조를 만들었습니다.",
-    metrics: [
-      { value: "JS → TS", label: "점진적 기술 스택 전환" },
-      { value: "FSD", label: "팀 규칙을 합의해 적용" },
-      { value: "End-to-end", label: "기획부터 QA까지 참여" },
-    ],
+    metrics: [],
     context:
       "계열사에서 인계받은 기공소 업무 시스템은 오래된 JavaScript와 React 구조를 사용하고 있었습니다. 도메인 지식이 복잡한 제품인 만큼 단순 재작성보다, 운영을 이어가면서 팀 전체가 구조를 이해하고 확장할 수 있는 전환 방식이 필요했습니다.",
     challenges: [
@@ -119,12 +115,12 @@ const CASE_STUDIES: CaseStudy[] = [
     impact:
       "사람이 반복 번역하는 대신 QA가 검수와 제품 품질에 집중하도록 바꿨습니다.",
     metrics: [
-      { value: "15,000", label: "테스트 케이스" },
-      { value: "30,000+", label: "번역 대상 항목" },
+      { value: "15,000", label: "번역 대상 테스트 케이스" },
+      { value: "30,000+", label: "그중 번역이 필요했던 항목" },
       { value: "28h", label: "전체 자동 번역 시간" },
     ],
     context:
-      "계열사 프로젝트를 인계받으며 영문 테스트 케이스를 한글로 번역해야 했습니다. 테스트 조건, 과정, 결과, 설명을 합치면 3만 건이 넘었고, 약 4명의 QA 인력이 직접 처리하기에는 일정과 집중력 모두에 부담이 큰 작업이었습니다.",
+      "계열사 프로젝트를 인계받으며 영문 테스트 케이스를 한글로 번역해야 했습니다. 테스트 케이스는 15,000건이었고, 조건·과정·결과·설명 필드 중 번역이 필요한 항목이 3만 건 이상이었습니다. 약 4명의 QA 인력이 직접 처리하기에는 일정과 집중력 모두에 부담이 큰 작업이었습니다.",
     challenges: [
       "회사 데이터를 외부 AI 서비스로 전송하지 않아야 했습니다.",
       "개발 머신 한 대에서 처리 가능한 모델 크기와 품질의 균형이 필요했습니다.",
@@ -169,7 +165,7 @@ const CASE_STUDIES: CaseStudy[] = [
     summary:
       "Playwright로 핵심 사용자 흐름 40개를 자동화해 매일 반복하던 회귀 테스트 시간을 2시간에서 20분으로 줄였습니다.",
     period: "2025.08 ~ 2025.10",
-    company: "바텍 · 이우소프트",
+    company: "이우소프트",
     role: "테스트 전략 · 구현 · 운영 프로세스",
     contribution: "핵심 자동화 영역 주도",
     image: "/screenshots/playwright.png",
@@ -230,7 +226,7 @@ const CASE_STUDIES: CaseStudy[] = [
       },
       {
         url: "/screenshots/playwright-detail.png",
-        caption: "실패 원인을 추적하는 상세 결과",
+        caption: "테스트 동작별 소요 시간과 화면 스냅샷을 보여주는 실행 trace",
       },
     ],
   },
@@ -254,7 +250,7 @@ const CASE_STUDIES: CaseStudy[] = [
     metrics: [
       { value: "30+", label: "문서화한 UI 컴포넌트" },
       { value: "3 roles", label: "개발·디자인·기획 협업" },
-      { value: "Visual", label: "상태와 변경 영향 확인" },
+      { value: "2주 → 3일", label: "신규 입사자 온보딩 시간" },
     ],
     context:
       "프로젝트가 커지면서 이미 있는 컴포넌트를 다시 만들거나 사용법을 확인하기 위해 소스 코드를 열어보는 일이 반복됐습니다. 디자이너와 기획자는 구현된 상태를 직접 확인하기 어려웠습니다.",
@@ -312,9 +308,8 @@ const CASE_STUDIES: CaseStudy[] = [
     impact:
       "상태가 바뀌는 이유와 영향을 받는 화면을 더 쉽게 추적할 수 있게 했습니다.",
     metrics: [
-      { value: "Context", label: "중첩 Provider 제거" },
-      { value: "Selector", label: "필요한 상태만 구독" },
-      { value: "Gradual", label: "기능별 점진적 전환" },
+      { value: "30%", label: "리렌더링 감소" },
+      { value: "20%", label: "코드 라인 수 감소" },
     ],
     context:
       "Context API와 useReducer 조합이 늘어나며 Provider가 중첩되고, 한 상태의 변경이 넓은 화면을 다시 렌더링했습니다. 비동기 로직과 action 타입도 여러 파일에 흩어져 상태 흐름을 추적하기 어려웠습니다.",
@@ -371,11 +366,7 @@ const CASE_STUDIES: CaseStudy[] = [
     stack: ["SonarQube", "ESLint", "Prettier", "CI/CD"],
     impact:
       "취향 중심의 리뷰를 줄이고 유지보수성에 대해 대화할 공통 기준을 만들었습니다.",
-    metrics: [
-      { value: "Static", label: "반복 지적 자동화" },
-      { value: "Shared", label: "팀 개발 표준 합의" },
-      { value: "CI", label: "변경 흐름에 품질 검사 연결" },
-    ],
+    metrics: [{ value: "30 → 15분", label: "코드 리뷰 건당 소요 시간" }],
     context:
       "코드와 개발 인원이 늘면서 스타일 편차와 기술 부채가 코드 리뷰 시간을 차지했습니다. 암묵적인 규칙은 신규 구성원이 빠르게 적응하기 어렵게 만들었습니다.",
     challenges: [
@@ -448,7 +439,7 @@ const CASE_STUDIES: CaseStudy[] = [
     metrics: [
       { value: "3 countries", label: "이집트·베트남·인도 대응" },
       { value: "3+ years", label: "핵심 제품 개발·운영" },
-      { value: "Full flow", label: "환자부터 수납까지" },
+      { value: "3초 → 1.2초", label: "환자·차트 페이지 로딩 시간" },
     ],
     context:
       "개발 초기 단계에 합류해 치과에서 매일 사용하는 환자 관리 시스템을 만들었습니다. 기능이 빠르게 늘고 여러 국가로 확장되면서 초기 React와 JavaScript 구조는 타입 안정성, UI 일관성, 데이터 요청 관리에서 한계를 보였습니다.",
@@ -512,7 +503,7 @@ const CASE_STUDIES: CaseStudy[] = [
       },
       {
         url: "/screenshots/dent-file.png",
-        caption: "X-ray와 CT 등 의료 이미지 관리",
+        caption: "파일 태그 필터와 이미지 뷰어 (선택된 파일이 없는 상태)",
       },
     ],
   },
@@ -532,11 +523,7 @@ const CASE_STUDIES: CaseStudy[] = [
     stack: ["React", "TypeScript", "Electron", "C#"],
     impact:
       "운영팀이 여러 고객사를 더 안전하고 빠르게 관리할 수 있는 도구를 만들었습니다.",
-    metrics: [
-      { value: "Admin", label: "다수 치과 통합 관리" },
-      { value: "Desktop", label: "데이터 이관 도구" },
-      { value: "Traceable", label: "민감 작업 확인과 기록" },
-    ],
+    metrics: [],
     context:
       "Clever Dent의 고객사가 늘면서 대리점과 법인이 여러 치과의 가입, 기능, 구독과 공지를 한곳에서 관리할 제품이 필요했습니다. 동시에 타사 서비스의 환자 데이터를 안전하게 옮기는 도구도 필요했습니다.",
     challenges: [
@@ -611,11 +598,7 @@ const CASE_STUDIES: CaseStudy[] = [
     stack: ["TypeScript", "Node.js", "oidc-provider", "OAuth 2.0"],
     impact:
       "여러 자사 서비스가 하나의 계정으로 이어지는 인증 기반을 만들었습니다.",
-    metrics: [
-      { value: "100%", label: "리서치부터 구현까지 담당" },
-      { value: "SSO", label: "자사 서비스 계정 통합" },
-      { value: "RFC", label: "표준 문서 기반 학습" },
-    ],
+    metrics: [{ value: "100%", label: "리서치부터 구현까지 담당" }],
     context:
       "입사 초기에 자사 서비스 사이의 통합 로그인을 만드는 과제를 맡았습니다. 당시 경험은 외부 인증 API를 사용하는 정도였고, 인증 서버를 직접 구현한 국내 사례와 자료는 많지 않았습니다.",
     challenges: [

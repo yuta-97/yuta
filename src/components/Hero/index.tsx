@@ -42,7 +42,7 @@ const Hero = () => {
                 href="#projects"
                 className="inline-flex min-h-12 items-center justify-center rounded-full bg-slate-950 px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-cyan-700 focus-visible:ring-2 focus-visible:ring-cyan-600 focus-visible:ring-offset-2 focus-visible:outline-none dark:bg-white dark:text-slate-950 dark:hover:bg-cyan-200"
               >
-                전체 사례 보기
+                사례 보기
               </Link>
               <a
                 href={LINKS.resume}

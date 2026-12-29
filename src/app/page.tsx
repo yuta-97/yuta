@@ -4,7 +4,6 @@ import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
 import Contacts from "@/components/Contacts";
 import Navigation from "@/components/layout/Navigation";
-import Values from "@/components/Values";
 
 export default function Home() {
   return (
@@ -15,7 +14,6 @@ export default function Home() {
         <About />
         <Experience />
         <Projects />
-        <Values />
         <Contacts />
       </main>
     </div>
